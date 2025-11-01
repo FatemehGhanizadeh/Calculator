@@ -1,0 +1,124 @@
+:root {
+  --bg: #1e1e2f;
+  --panel: #2a2a3d;
+  --display: #3b3b54;
+  --btn: #40405a;
+  --btn-hover: #56567a;
+  --op: #ff9f43;
+  --equal: #10ac84;
+  --clear: #ee5253;
+  --back: #5f27cd;
+  --text: #ffffff;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --gap: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  height: 100vh;
+  margin: 0;
+  font-family: "Vazirmatn", sans-serif;
+}
+
+.calculator {
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(4, 70px);
+  grid-template-rows: 80px repeat(5, 70px);
+  grid-template-areas:
+    "display display display display"
+    "clear clear back back"
+    "seven eight nine div"
+    "four five six mul"
+    "one two three min"
+    "zero dot equal plus";
+}
+
+
+.display {
+  grid-area: display;
+  height: 70px;
+  border: none;
+  border-radius: 10px;
+  background: var(--display);
+  color: var(--text);
+  font-size: 1.8rem;
+  text-align: right;
+  padding: 10px 14px;
+}
+
+/* دکمه‌ها */
+.btn {
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  color: var(--text);
+  background: var(--btn);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* دکمه‌های خاص */
+.clear {
+  grid-area: clear;
+  background: var(--clear);
+}
+
+.back {
+  grid-area: back;
+  background: var(--back);
+}
+
+.div,
+.mul,
+.min,
+.plus {
+  background: var(--op);
+  color: #000;
+  font-weight: bold;
+}
+
+.div { grid-area: div; }
+.mul { grid-area: mul; }
+.min { grid-area: min; }
+.plus { grid-area: plus; }
+
+.equal {
+  grid-area: equal;
+  background: var(--equal);
+  font-weight: bold;
+}
+
+.seven { grid-area: seven; }
+.eight { grid-area: eight; }
+.nine { grid-area: nine; }
+.four { grid-area: four; }
+.five { grid-area: five; }
+.six { grid-area: six; }
+.one { grid-area: one; }
+.two { grid-area: two; }
+.three { grid-area: three; }
+.zero { grid-area: zero; }
+.dot { grid-area: dot; }
